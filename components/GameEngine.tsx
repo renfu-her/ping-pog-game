@@ -346,7 +346,7 @@ const GameEngine: React.FC<GameEngineProps> = ({ setScreen, targetScore }) => {
         {/* Target */}
         <div className="flex flex-col items-center px-2">
              <div className="bg-gray-900/50 px-4 py-2 rounded-lg border border-gray-700">
-                <span className="text-[10px] font-mono text-gray-400 font-bold tracking-widest block text-center">TARGET</span>
+                <span className="text-[10px] font-mono text-gray-400 font-bold tracking-widest block text-center">ROUNDS</span>
                 <span className="text-xl font-arcade text-yellow-400 block text-center leading-none mt-1">{targetScore}</span>
              </div>
         </div>

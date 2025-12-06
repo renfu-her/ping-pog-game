@@ -8,7 +8,18 @@ interface MainMenuProps {
 }
 
 const MainMenu: React.FC<MainMenuProps> = ({ setScreen, setTargetScore, currentTargetScore }) => {
-  const scoreOptions = [6, 9, 12];
+  
+  const handleScoreChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let val = parseInt(e.target.value);
+    if (isNaN(val)) val = 0;
+    // No maximum limit as requested
+    setTargetScore(val);
+  };
+
+  const handleBlur = () => {
+     // Ensure minimum 5 on blur
+     if (currentTargetScore < 5) setTargetScore(5);
+  };
 
   return (
     <div className="flex flex-col items-center justify-center h-full space-y-8 animate-fade-in select-none">
@@ -23,23 +34,22 @@ const MainMenu: React.FC<MainMenuProps> = ({ setScreen, setTargetScore, currentT
 
       <div className="flex flex-col space-y-2 w-72">
         <label className="text-gray-400 text-xs font-bold uppercase tracking-wider text-center">
-          Target Score (Points)
+          Rounds to Win
         </label>
-        <div className="flex justify-between bg-gray-900/50 p-1 rounded-lg border border-gray-700">
-          {scoreOptions.map((score) => (
-            <button
-              key={score}
-              onClick={() => setTargetScore(score)}
-              className={`flex-1 py-2 rounded-md font-bold transition-all ${
-                currentTargetScore === score
-                  ? 'bg-blue-600 text-white shadow-lg'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800'
-              }`}
-            >
-              {score}
-            </button>
-          ))}
+        <div className="relative">
+             <input 
+                type="number" 
+                min="5"
+                value={currentTargetScore}
+                onChange={handleScoreChange}
+                onBlur={handleBlur}
+                className="w-full bg-gray-900/50 text-white text-center font-arcade text-3xl py-4 rounded-lg border border-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all shadow-inner"
+             />
+             <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600 text-[10px] font-bold tracking-wider">
+                 ROUNDS
+             </div>
         </div>
+        <p className="text-gray-600 text-[10px] text-center">Min: 5 Rounds | Max: None</p>
       </div>
 
       <div className="flex flex-col space-y-4 w-64 pt-4">

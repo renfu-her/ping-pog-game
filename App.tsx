@@ -6,8 +6,8 @@ import Leaderboard from './components/Leaderboard';
 
 const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<GameScreen>(GameScreen.MENU);
-  // Default to 9 points
-  const [targetScore, setTargetScore] = useState<number>(9);
+  // Default to 11 points
+  const [targetScore, setTargetScore] = useState<number>(11);
 
   return (
     <div className="w-full h-[100dvh] bg-neutral-900 flex flex-col items-center justify-center overflow-hidden">
